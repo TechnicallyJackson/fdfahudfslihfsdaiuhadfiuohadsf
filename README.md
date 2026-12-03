@@ -1,2 +1,2 @@
-# technicallyjackson.github.io
+# tj-website
 webpage for ME
