@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102a1e" />
+    <title>Sorting visualizer — techtools</title>
+    <link rel="stylesheet" href="../assets/styles.css" />
+    <link rel="stylesheet" href="simulations.css" />
+    <script src="simulations.js" defer></script>
+  </head>
+  <body data-simulation="sorting">
+    <header class="site-header">
+      <a class="wordmark" href="../">techtools<span>.</span></a>
+      <span class="header-note">Simulation 01 / 05</span>
+    </header>
+    <main class="simulation-page">
+      <a class="back-link" href="../">← All simulations</a>
+      <header class="simulation-heading">
+        <div>
+          <p class="eyebrow">Algorithms · 01</p>
+          <h1>Sorting visualizer</h1>
+          <p>Sorting algorithms repeatedly compare values and move them into order. Choose an algorithm, then step through its decisions.</p>
+        </div>
+        <span class="simulation-number">01 — 05</span>
+      </header>
+      <section class="sim-panel" aria-label="Sorting simulation">
+        <div class="sim-toolbar">
+          <div class="controls-group">
+            <label class="field">Algorithm
+              <select id="sort-algorithm">
+                <option value="bubble">Bubble sort</option>
+                <option value="insertion">Insertion sort</option>
+                <option value="merge">Merge sort</option>
+              </select>
+            </label>
+            <label class="field">Values <span id="sort-size-label">16</span>
+              <input id="sort-size" type="range" min="6" max="30" value="16" />
+            </label>
+            <label class="field">Speed <span id="sort-speed-label">Medium</span>
+              <input id="sort-speed" type="range" min="1" max="5" value="3" />
+            </label>
+          </div>
+          <button class="button" id="sort-shuffle" type="button">↻ New values</button>
+        </div>
+        <div class="sort-chart" id="sort-chart" role="img" aria-label="Array values shown as bars"></div>
+        <div class="control-row sort-actions">
+          <button class="button button-primary" id="sort-play" type="button">▶ Play</button>
+          <button class="button" id="sort-step" type="button">Step →</button>
+          <button class="button" id="sort-reset" type="button">Reset</button>
+          <p class="simulation-status" id="sort-status" aria-live="polite"></p>
+        </div>
+        <div class="sort-stats" aria-label="Algorithm activity">
+          <span>Comparisons <strong id="sort-comparisons">0</strong></span>
+          <span>Writes <strong id="sort-writes">0</strong></span>
+          <span>Step <strong id="sort-step-count">0 / 0</strong></span>
+        </div>
+        <p class="explanation" id="sort-explanation"></p>
+      </section>
+    </main>
+  </body>
+</html>

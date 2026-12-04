@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102a1e" />
+    <title>Binary playground — techtools</title>
+    <link rel="stylesheet" href="../assets/styles.css" />
+    <link rel="stylesheet" href="simulations.css" />
+    <script src="simulations.js" defer></script>
+  </head>
+  <body data-simulation="binary">
+    <header class="site-header">
+      <a class="wordmark" href="../">techtools<span>.</span></a>
+      <span class="header-note">Simulation 02 / 05</span>
+    </header>
+    <main class="simulation-page">
+      <a class="back-link" href="../">← All simulations</a>
+      <header class="simulation-heading">
+        <div>
+          <p class="eyebrow">Number systems · 02</p>
+          <h1>Binary playground</h1>
+          <p>Computers represent numbers with bits. Flip a bit or enter a value to see the same number written in three bases.</p>
+        </div>
+        <span class="simulation-number">02 — 05</span>
+      </header>
+      <section class="sim-panel" aria-label="Binary number simulation">
+        <div class="binary-value">
+          <label class="field" for="decimal-input">Decimal value (0–255)</label>
+          <input id="decimal-input" type="number" min="0" max="255" value="42" inputmode="numeric" />
+        </div>
+        <div class="bit-row" id="bit-row" aria-label="Eight binary bits"></div>
+        <div class="place-values" aria-hidden="true">
+          <span>128</span><span>64</span><span>32</span><span>16</span>
+          <span>8</span><span>4</span><span>2</span><span>1</span>
+        </div>
+        <div class="base-results">
+          <div><span>Binary</span><strong id="binary-result">00101010</strong></div>
+          <div><span>Decimal</span><strong id="decimal-result">42</strong></div>
+          <div><span>Hexadecimal</span><strong id="hex-result">2A</strong></div>
+        </div>
+        <p class="explanation" id="binary-explanation" aria-live="polite"></p>
+      </section>
+    </main>
+  </body>
+</html>

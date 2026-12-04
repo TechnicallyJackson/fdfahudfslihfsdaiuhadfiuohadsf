@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102a1e" />
+    <title>Logic gate builder — techtools</title>
+    <link rel="stylesheet" href="../assets/styles.css" />
+    <link rel="stylesheet" href="simulations.css" />
+    <script src="simulations.js" defer></script>
+  </head>
+  <body data-simulation="logic">
+    <header class="site-header">
+      <a class="wordmark" href="../">techtools<span>.</span></a>
+      <span class="header-note">Simulation 03 / 05</span>
+    </header>
+    <main class="simulation-page">
+      <a class="back-link" href="../">← All simulations</a>
+      <header class="simulation-heading">
+        <div>
+          <p class="eyebrow">Digital logic · 03</p>
+          <h1>Logic gate builder</h1>
+          <p>Set two input switches and choose a gate. The output follows the gate’s rule—try each input combination and check the truth table.</p>
+        </div>
+        <span class="simulation-number">03 — 05</span>
+      </header>
+      <section class="sim-panel" aria-label="Logic gate simulation">
+        <div class="logic-controls">
+          <label class="switch-control">
+            <span>Input A <strong id="input-a-state">OFF</strong></span>
+            <input id="input-a" type="checkbox" role="switch" aria-label="Input A" />
+          </label>
+          <label class="field gate-field">Gate
+            <select id="gate-type">
+              <option value="AND">AND</option>
+              <option value="OR">OR</option>
+              <option value="XOR">XOR</option>
+              <option value="NAND">NAND</option>
+              <option value="NOR">NOR</option>
+              <option value="NOT">NOT (A)</option>
+            </select>
+          </label>
+          <label class="switch-control" id="input-b-wrap">
+            <span>Input B <strong id="input-b-state">OFF</strong></span>
+            <input id="input-b" type="checkbox" role="switch" aria-label="Input B" />
+          </label>
+        </div>
+        <div class="logic-circuit" aria-label="Circuit inputs flow through the selected gate to the output">
+          <div class="circuit-input"><span>A</span><i id="wire-a"></i></div>
+          <div class="gate-symbol" id="gate-symbol">AND</div>
+          <div class="circuit-input"><span>B</span><i id="wire-b"></i></div>
+          <div class="circuit-output"><i id="output-light"></i><span>OUTPUT <strong id="output-value">0</strong></span></div>
+        </div>
+        <p class="simulation-status" id="logic-status" aria-live="polite"></p>
+        <h2 class="subheading">Truth table</h2>
+        <div class="table-wrap">
+          <table class="truth-table">
+            <thead><tr><th>Input A</th><th id="truth-b-heading">Input B</th><th id="truth-output-heading">AND output</th></tr></thead>
+            <tbody id="truth-table-body"></tbody>
+          </table>
+        </div>
+        <p class="explanation" id="logic-explanation"></p>
+      </section>
+    </main>
+  </body>
+</html>
