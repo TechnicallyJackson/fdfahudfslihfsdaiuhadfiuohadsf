@@ -169,7 +169,9 @@
 
       .start-button:focus-visible,
       .nav-button:focus-visible,
-      .app-dot:focus-visible {
+      .app-dot:focus-visible,
+      .home-button:focus-visible,
+      .app-launch:focus-visible {
         outline: 2px solid currentColor;
         outline-offset: 4px;
       }
@@ -187,6 +189,7 @@
         opacity: 0;
         transform: translateY(6px);
         transition: opacity 350ms ease, transform 350ms ease;
+        visibility: hidden;
       }
 
       .bar-app {
@@ -194,6 +197,31 @@
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
+      }
+
+      .home-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid currentColor;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        transition: color 180ms ease, background 180ms ease;
+      }
+
+      .home-button {
+        min-height: 36px;
+        padding: 0 14px;
+      }
+
+      .home-button:hover {
+        background: var(--ink);
+        color: var(--pastel-1);
       }
 
       .experience.is-started .intro-panel {
@@ -231,6 +259,7 @@
       .experience.is-started .bar-meta {
         opacity: 1;
         transform: translateY(0);
+        visibility: visible;
         transition-delay: 400ms;
       }
 
@@ -286,6 +315,10 @@
         visibility: visible;
       }
 
+      .experience.is-started .app-view.is-active {
+        pointer-events: auto;
+      }
+
       .app-view h2 {
         margin: 0;
         padding: 24px;
@@ -294,6 +327,15 @@
         letter-spacing: -0.1em;
         line-height: 0.9;
         text-align: center;
+      }
+
+      .app-frame {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: #fff;
       }
 
       .controls {
@@ -517,18 +559,27 @@
           </svg>
         </button>
         <div class="bar-meta" aria-live="polite">
-          <span class="bar-app" id="bar-app">Audacity</span>
+          <span class="bar-app" id="bar-app">Wavacity</span>
+          <button class="home-button" id="home-button" type="button" aria-label="Return home (Ctrl+Shift+H)">
+            Home
+          </button>
         </div>
       </header>
 
       <div class="stage" id="app-stage" aria-label="Featured apps">
         <section
           class="app-view is-active"
-          data-name="Audacity"
-          aria-labelledby="audacity-title"
+          data-name="Wavacity"
+          aria-labelledby="wavacity-title"
           aria-hidden="false"
         >
-          <h2 id="audacity-title" tabindex="-1">Audacity</h2>
+          <iframe
+            class="app-frame"
+            src="https://wavacity.com/"
+            title="Wavacity audio editor"
+            allow="microphone; clipboard-read; clipboard-write"
+            allowfullscreen
+          ></iframe>
         </section>
         <section
           class="app-view"
@@ -543,10 +594,13 @@
 
       <nav class="controls" aria-label="App navigation">
         <div class="app-dots" role="group" aria-label="Choose an app">
-          <button class="app-dot" type="button" data-index="0" aria-label="Show Audacity" aria-current="true"></button>
+          <button class="app-dot" type="button" data-index="0" aria-label="Show Wavacity" aria-current="true"></button>
           <button class="app-dot" type="button" data-index="1" aria-label="Show LibreOffice" aria-current="false"></button>
         </div>
-        <div class="nav-hint"><span class="keycap">↑</span><span class="keycap">↓</span> to explore</div>
+        <div class="nav-hint">
+          <span class="keycap">↑</span><span class="keycap">↓</span> to explore
+          <span class="keycap">Ctrl</span>+<span class="keycap">Shift</span>+<span class="keycap">H</span> home
+        </div>
         <div class="nav-buttons">
           <button class="nav-button" type="button" data-step="-1" aria-label="Previous app">
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -567,6 +621,7 @@
     <script>
       const experience = document.querySelector("#experience");
       const startButton = document.querySelector("#start-button");
+      const homeButton = document.querySelector("#home-button");
       const views = [...document.querySelectorAll(".app-view")];
       const dots = [...document.querySelectorAll(".app-dot")];
       const barApp = document.querySelector("#bar-app");
@@ -604,7 +659,17 @@
         }
       }
 
+      function returnHome() {
+        if (!hasStarted) return;
+
+        hasStarted = false;
+        showApp(0);
+        experience.classList.remove("is-started");
+        startButton.focus({ preventScroll: true });
+      }
+
       startButton.addEventListener("click", () => startExperience(true));
+      homeButton.addEventListener("click", returnHome);
 
       document.querySelectorAll(".nav-button").forEach((button) => {
         button.addEventListener("click", () => {
@@ -636,7 +701,14 @@
           return;
         }
 
-        if (event.key === "ArrowDown") {
+        if (
+          (event.ctrlKey || event.metaKey) &&
+          event.shiftKey &&
+          event.key.toLowerCase() === "h"
+        ) {
+          event.preventDefault();
+          returnHome();
+        } else if (event.key === "ArrowDown") {
           event.preventDefault();
           if (!hasStarted) {
             startExperience();
