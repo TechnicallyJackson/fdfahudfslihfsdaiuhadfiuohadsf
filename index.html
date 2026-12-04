@@ -4,6 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#102a1e" />
+    <meta
+      name="description"
+      content="A small collection of thoughtful tools, made for people."
+    />
     <title>technicallyjackson — for people, by people</title>
     <style>
       :root {
@@ -13,162 +17,1062 @@
         --pastel-2: #b6d7a5;
         --pastel-3: #d3e8c6;
         --ink: #173625;
+        --cream: #f1f5ec;
+        --bar-height: 92px;
+        font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
       }
 
       * {
         box-sizing: border-box;
       }
 
-      html {
-        scroll-behavior: smooth;
-        scroll-snap-type: y mandatory;
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        min-width: 320px;
+        margin: 0;
+        overflow: hidden;
+        overscroll-behavior: none;
       }
 
       body {
-        min-width: 320px;
-        margin: 0;
         background: var(--forest);
-        color: #f1f5ec;
-        font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
-        -webkit-font-smoothing: antialiased;
+        color: var(--cream);
       }
 
-      .screen {
-        display: grid;
-        min-height: 100vh;
-        min-height: 100svh;
-        place-items: center;
-        padding: 32px 24px;
-        scroll-snap-align: start;
-        scroll-snap-stop: always;
+      button {
+        color: inherit;
+        font: inherit;
       }
 
-      .panel {
-        display: flex;
-        width: min(100%, 920px);
-        min-height: min(68svh, 560px);
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: center;
-        padding: clamp(32px, 8vw, 88px);
-        border-radius: 32px;
-        color: var(--ink);
+      .experience {
+        position: relative;
+        isolation: isolate;
+        width: 100%;
+        height: 100vh;
+        height: 100svh;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse at 50% 104%, #244a32 0, transparent 47%),
+          var(--forest);
+        touch-action: none;
+      }
+
+      .experience::before {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background-image: radial-gradient(#d3e8c6 0.65px, transparent 0.65px);
+        background-size: 24px 24px;
+        content: "";
+        opacity: 0.08;
+        mask-image: linear-gradient(to bottom, transparent 8%, #000 100%);
+        pointer-events: none;
       }
 
       .intro-panel {
+        position: fixed;
+        z-index: 5;
+        top: 50%;
+        left: 50%;
+        display: flex;
+        width: min(920px, calc(100vw - 48px));
+        height: min(68svh, 560px);
+        align-items: center;
+        justify-content: space-between;
+        padding: clamp(32px, 8vw, 88px);
+        transform: translate(-50%, -50%);
+        border-radius: 32px;
         background: var(--pastel-1);
+        box-shadow: 0 32px 100px #06170e80;
+        color: var(--ink);
+        transition:
+          top 850ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          left 850ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          width 850ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          height 850ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          padding 850ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          border-radius 850ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          transform 850ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          box-shadow 850ms ease;
       }
 
-      h1,
-      h2,
-      p {
+      .brand-copy {
+        min-width: 0;
+      }
+
+      .eyebrow,
+      .hero-caption,
+      .bar-app,
+      .bar-index,
+      .app-kicker,
+      .preview-label,
+      .nav-hint {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow {
+        margin: 0 0 28px;
+        opacity: 0.62;
+        transition: opacity 250ms ease, transform 250ms ease;
+      }
+
+      .intro-panel h1 {
+        display: flex;
+        flex-direction: column;
         margin: 0;
-      }
-
-      h1 {
-        max-width: 700px;
         font-size: clamp(56px, 10vw, 112px);
         font-weight: 800;
         letter-spacing: -0.095em;
         line-height: 0.88;
+        transition:
+          font-size 850ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          letter-spacing 850ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          line-height 850ms cubic-bezier(0.2, 0.8, 0.2, 1);
       }
 
-      .intro-panel p {
-        max-width: 440px;
-        margin-top: 28px;
-        font-size: clamp(16px, 2vw, 20px);
-        font-weight: 600;
-        letter-spacing: -0.045em;
-        line-height: 1.4;
+      .hero-caption {
+        max-width: 320px;
+        margin: 28px 0 0;
+        font-size: clamp(13px, 1.5vw, 16px);
+        letter-spacing: -0.025em;
+        line-height: 1.5;
+        text-transform: none;
+        transition:
+          opacity 250ms ease,
+          transform 250ms ease,
+          margin 850ms cubic-bezier(0.2, 0.8, 0.2, 1);
       }
 
-      .scroll-hint {
-        margin-top: 42px;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: lowercase;
+      .bar-meta {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 18px;
+        opacity: 0;
+        transform: translateY(6px);
+        transition: opacity 350ms ease, transform 350ms ease;
       }
 
-      .app-panel {
-        justify-content: space-between;
+      .bar-app {
+        max-width: 180px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
 
-      .app-panel h2 {
-        align-self: flex-end;
-        font-size: clamp(48px, 8vw, 88px);
+      .bar-index {
+        padding: 9px 11px;
+        border: 1px solid #17362538;
+        border-radius: 999px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .experience.is-ready .intro-panel {
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: var(--bar-height);
+        padding: 0 clamp(22px, 5vw, 72px);
+        transform: none;
+        border-radius: 0 0 18px 18px;
+        box-shadow: 0 12px 40px #06170e30;
+      }
+
+      .experience.is-ready .intro-panel h1 {
+        flex-direction: row;
+        gap: 0.28em;
+        font-size: clamp(19px, 2.4vw, 25px);
+        letter-spacing: -0.075em;
+        line-height: 1;
+        white-space: nowrap;
+      }
+
+      .experience.is-ready .eyebrow,
+      .experience.is-ready .hero-caption {
+        position: absolute;
+        overflow: hidden;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+      }
+
+      .experience.is-ready .bar-meta {
+        opacity: 1;
+        transform: translateY(0);
+        transition-delay: 400ms;
+      }
+
+      .stage {
+        position: absolute;
+        inset: calc(var(--bar-height) + 32px) clamp(22px, 7vw, 104px) 94px;
+        opacity: 0;
+        transform: translateY(12px);
+        transition:
+          opacity 500ms ease,
+          transform 650ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          visibility 0s linear 650ms;
+        visibility: hidden;
+      }
+
+      .experience.is-ready .stage {
+        opacity: 1;
+        transform: translateY(0);
+        transition-delay: 280ms, 280ms, 0s;
+        visibility: visible;
+      }
+
+      .app-view {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        align-items: center;
+        gap: clamp(32px, 7vw, 104px);
+        opacity: 0;
+        transform: translateY(24px) scale(0.985);
+        transition:
+          opacity 450ms ease,
+          transform 550ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          visibility 0s linear 550ms;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .app-view.is-active {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        transition-delay: 0s;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .app-copy {
+        max-width: 450px;
+      }
+
+      .app-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 22px;
+        color: #d5e6ca;
+        opacity: 0.72;
+      }
+
+      .app-kicker::before {
+        width: 20px;
+        height: 1px;
+        background: currentColor;
+        content: "";
+      }
+
+      .app-copy h2 {
+        margin: 0;
+        font-size: clamp(44px, 7.3vw, 88px);
         font-weight: 800;
         letter-spacing: -0.09em;
-        line-height: 0.9;
+        line-height: 0.92;
       }
 
-      .app-one {
+      .app-copy p {
+        max-width: 340px;
+        margin: 24px 0 0;
+        color: #d5e6ca;
+        font-size: clamp(15px, 1.45vw, 18px);
+        line-height: 1.55;
+        opacity: 0.82;
+      }
+
+      .open-app {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 32px;
+        padding: 0 0 8px;
+        border: 0;
+        border-bottom: 1px solid #d5e6ca70;
+        background: none;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 700;
+        transition: gap 180ms ease, border-color 180ms ease;
+      }
+
+      .open-app:hover {
+        gap: 20px;
+        border-color: #d5e6ca;
+      }
+
+      .open-app:focus-visible,
+      .nav-button:focus-visible,
+      .app-dot:focus-visible {
+        outline: 2px solid #e8f4dc;
+        outline-offset: 4px;
+      }
+
+      .open-app span {
+        font-size: 18px;
+        line-height: 0.7;
+      }
+
+      .preview {
+        position: relative;
+        width: 100%;
+        max-width: 620px;
+        aspect-ratio: 1.2;
+        justify-self: end;
+        overflow: hidden;
+        border: 1px solid #f1f5ec25;
+        border-radius: 24px;
+        background: #e6eddd;
+        box-shadow: 0 28px 70px #06170e4d;
+        color: var(--ink);
+      }
+
+      .preview-topline {
+        display: flex;
+        height: 54px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 22px;
+        border-bottom: 1px solid #17362519;
+      }
+
+      .preview-label {
+        font-size: 9px;
+        opacity: 0.62;
+      }
+
+      .window-dots {
+        display: flex;
+        gap: 5px;
+      }
+
+      .window-dots i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #17362550;
+      }
+
+      .notes-body {
+        display: grid;
+        height: calc(100% - 54px);
+        grid-template-columns: 0.75fr 1.25fr;
+      }
+
+      .notes-rail {
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+        padding: 26px 20px;
+        border-right: 1px solid #17362519;
+      }
+
+      .notes-rail span {
+        width: 74%;
+        height: 5px;
+        border-radius: 10px;
+        background: #17362518;
+      }
+
+      .notes-rail span:first-child {
+        width: 48%;
+        margin-bottom: 9px;
+        background: #789a69;
+      }
+
+      .note-card {
+        align-self: center;
+        width: 76%;
+        padding: clamp(18px, 4vw, 34px);
+        border-radius: 12px;
+        background: #f7f5e9;
+        box-shadow: 0 12px 32px #17362512;
+        transform: rotate(-2deg);
+      }
+
+      .note-card small {
+        color: #668459;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .note-card strong {
+        display: block;
+        max-width: 220px;
+        margin-top: 14px;
+        font-size: clamp(18px, 3vw, 34px);
+        letter-spacing: -0.07em;
+        line-height: 1;
+      }
+
+      .note-card span {
+        display: block;
+        width: 82%;
+        height: 4px;
+        margin-top: 22px;
+        border-radius: 6px;
+        background: #17362520;
+      }
+
+      .note-card span:last-child {
+        width: 58%;
+        margin-top: 8px;
+      }
+
+      .map-preview {
+        background: #dae8ce;
+      }
+
+      .map-canvas {
+        position: absolute;
+        inset: 54px 0 0;
+        overflow: hidden;
+        background-color: #dce9d2;
+        background-image:
+          linear-gradient(26deg, transparent 48%, #fff8 49%, #fff8 51%, transparent 52%),
+          linear-gradient(112deg, transparent 47%, #fff9 48%, #fff9 50%, transparent 51%),
+          linear-gradient(4deg, transparent 60%, #bed3b0 60.5%, #bed3b0 62%, transparent 62.5%);
+        background-size: 190px 150px, 220px 170px, 270px 180px;
+      }
+
+      .map-canvas svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .map-path {
+        fill: none;
+        stroke: #527c4a;
+        stroke-dasharray: 6 8;
+        stroke-linecap: round;
+        stroke-width: 2;
+      }
+
+      .map-pin {
+        fill: #173625;
+        stroke: #edf4e7;
+        stroke-width: 4;
+      }
+
+      .map-label {
+        position: absolute;
+        padding: 9px 12px;
+        border-radius: 999px;
+        background: #f6f7ee;
+        box-shadow: 0 5px 16px #17362517;
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      .map-label.one {
+        top: 25%;
+        left: 18%;
+      }
+
+      .map-label.two {
+        right: 12%;
+        bottom: 23%;
+      }
+
+      .reading-preview {
+        display: grid;
+        grid-template-columns: 1.04fr 0.96fr;
+        background: #e8e8d8;
+      }
+
+      .reading-art {
+        position: relative;
+        display: grid;
+        overflow: hidden;
+        place-items: center;
+        background:
+          radial-gradient(ellipse at 52% 54%, #f6c37c 0 16%, transparent 17%),
+          radial-gradient(ellipse at 50% 57%, #bc704c 0 34%, transparent 35%),
+          linear-gradient(155deg, #d6e6c6 0 48%, #87a87d 49% 100%);
+      }
+
+      .reading-art::before,
+      .reading-art::after {
+        position: absolute;
+        width: 68%;
+        height: 150%;
+        border: 1px solid #f1f5ec70;
+        border-radius: 50%;
+        content: "";
+        transform: rotate(38deg);
+      }
+
+      .reading-art::after {
+        width: 110%;
+        height: 80%;
+        transform: rotate(-28deg);
+      }
+
+      .reading-queue {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 22px;
+        padding: 12%;
+      }
+
+      .reading-queue strong {
+        max-width: 150px;
+        font-size: clamp(16px, 2.6vw, 27px);
+        letter-spacing: -0.07em;
+        line-height: 1.02;
+      }
+
+      .reading-queue span {
+        width: 100%;
+        height: 5px;
+        border-radius: 8px;
+        background: #1736251d;
+      }
+
+      .reading-queue span:nth-of-type(2) {
+        width: 76%;
+      }
+
+      .reading-queue span:nth-of-type(3) {
+        width: 88%;
+      }
+
+      .controls {
+        position: absolute;
+        right: clamp(22px, 7vw, 104px);
+        bottom: 28px;
+        left: clamp(22px, 7vw, 104px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        opacity: 0;
+        transition: opacity 400ms ease;
+      }
+
+      .experience.is-ready .controls {
+        opacity: 1;
+        transition-delay: 450ms;
+      }
+
+      .app-dots {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .app-dot {
+        position: relative;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .app-dot::after {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #d5e6ca55;
+        content: "";
+        transform: translate(-50%, -50%);
+        transition: width 180ms ease, background 180ms ease;
+      }
+
+      .app-dot[aria-current="true"]::after {
+        width: 22px;
+        border-radius: 8px;
         background: var(--pastel-1);
       }
 
-      .app-two {
-        background: var(--pastel-2);
+      .nav-hint {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: #d5e6ca91;
+        font-size: 9px;
       }
 
-      .app-three {
-        background: var(--pastel-3);
+      .keycap {
+        display: inline-grid;
+        width: 20px;
+        height: 20px;
+        place-items: center;
+        border: 1px solid #d5e6ca4a;
+        border-radius: 5px;
+        color: #d5e6ca;
+        font-size: 11px;
+        line-height: 1;
       }
 
-      @media (max-width: 600px) {
-        .screen {
-          padding: 20px 16px;
+      .nav-buttons {
+        display: flex;
+        gap: 8px;
+      }
+
+      .nav-button {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border: 1px solid #d5e6ca3b;
+        border-radius: 50%;
+        background: transparent;
+        cursor: pointer;
+        transition: border-color 180ms ease, background 180ms ease;
+      }
+
+      .nav-button:hover {
+        border-color: #d5e6ca;
+        background: #d5e6ca14;
+      }
+
+      .nav-button svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        clip-path: inset(50%);
+      }
+
+      @media (max-width: 700px) {
+        :root {
+          --bar-height: 76px;
         }
 
-        .panel {
-          min-height: min(68svh, 500px);
-          padding: 30px 26px;
+        .intro-panel {
+          height: min(68svh, 500px);
+          padding: 34px 28px;
           border-radius: 24px;
         }
 
-        .intro-panel p {
-          margin-top: 22px;
+        .experience.is-ready .intro-panel {
+          padding: 0 20px;
+          border-radius: 0 0 14px 14px;
+        }
+
+        .experience.is-ready .intro-panel h1 {
+          flex-direction: column;
+          gap: 0;
+          font-size: 18px;
+          letter-spacing: -0.08em;
+          line-height: 0.92;
+        }
+
+        .bar-meta {
+          gap: 9px;
+        }
+
+        .bar-app {
+          max-width: 105px;
+          font-size: 8px;
+        }
+
+        .bar-index {
+          padding: 7px 8px;
+          font-size: 8px;
+        }
+
+        .stage {
+          inset: calc(var(--bar-height) + 16px) 20px 82px;
+        }
+
+        .app-view {
+          grid-template-columns: 1fr;
+          grid-template-rows: auto minmax(0, 1fr);
+          align-content: center;
+          gap: 24px;
+        }
+
+        .app-copy {
+          max-width: 540px;
+        }
+
+        .app-kicker {
+          margin-bottom: 12px;
+          font-size: 9px;
+        }
+
+        .app-copy h2 {
+          max-width: 520px;
+          font-size: clamp(42px, 10vw, 66px);
+        }
+
+        .app-copy p {
+          margin-top: 12px;
+          font-size: 14px;
+        }
+
+        .open-app {
+          margin-top: 17px;
+          font-size: 12px;
+        }
+
+        .preview {
+          width: min(100%, 520px);
+          max-height: 34svh;
+          aspect-ratio: 1.55;
+          justify-self: center;
+          border-radius: 17px;
+        }
+
+        .preview-topline {
+          height: 38px;
+          padding: 0 15px;
+        }
+
+        .notes-body {
+          height: calc(100% - 38px);
+        }
+
+        .notes-rail {
+          gap: 9px;
+          padding: 18px 14px;
+        }
+
+        .map-canvas {
+          top: 38px;
+        }
+
+        .controls {
+          right: 20px;
+          bottom: 19px;
+          left: 20px;
+        }
+
+        .nav-hint {
+          display: none;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .stage {
+          right: 14px;
+          left: 14px;
+        }
+
+        .intro-panel h1 {
+          font-size: 52px;
+        }
+
+        .experience.is-ready .intro-panel h1 {
           font-size: 16px;
         }
 
-        .scroll-hint {
-          margin-top: 34px;
+        .bar-app {
+          max-width: 82px;
+        }
+      }
+
+      @media (max-width: 700px) and (max-height: 700px) {
+        .stage {
+          inset: calc(var(--bar-height) + 12px) 16px 70px;
+        }
+
+        .app-view {
+          gap: 12px;
+        }
+
+        .app-copy h2 {
+          font-size: clamp(34px, 8vw, 54px);
+        }
+
+        .app-copy p {
+          font-size: 12px;
+          line-height: 1.4;
+        }
+
+        .open-app {
+          margin-top: 12px;
+        }
+
+        .preview {
+          max-height: 27svh;
+          aspect-ratio: 1.65;
+        }
+
+        .controls {
+          bottom: 12px;
+        }
+      }
+
+      @media (max-height: 650px) and (min-width: 701px) {
+        .stage {
+          top: calc(var(--bar-height) + 18px);
+          bottom: 74px;
+        }
+
+        .app-view {
+          gap: 32px;
+        }
+
+        .app-copy h2 {
+          font-size: clamp(40px, 6vw, 66px);
+        }
+
+        .app-copy p {
+          margin-top: 15px;
+        }
+
+        .open-app {
+          margin-top: 20px;
+        }
+
+        .preview {
+          max-height: 48svh;
+        }
+
+        .controls {
+          bottom: 17px;
         }
       }
 
       @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
         }
       }
     </style>
   </head>
   <body>
-    <main>
-      <section class="screen" aria-labelledby="page-title">
-        <div class="panel intro-panel">
-          <h1 id="page-title">for people,<br />by people</h1>
-          <p>technical use cases require technical tool, here are some</p>
-          <span class="scroll-hint" aria-hidden="true">scroll to explore ↓</span>
+    <div class="experience" id="experience">
+      <header class="intro-panel" aria-label="technicallyjackson">
+        <div class="brand-copy">
+          <p class="eyebrow">A little corner of the internet</p>
+          <h1><span>for people,</span><span>by people</span></h1>
+          <p class="hero-caption">
+            Technical use cases need thoughtful tools. Here are a few.
+          </p>
         </div>
-      </section>
+        <div class="bar-meta" aria-live="polite">
+          <span class="bar-app" id="bar-app">Pocket archive</span>
+          <span class="bar-index" id="bar-index">01 / 03</span>
+        </div>
+      </header>
 
-      <section class="screen" aria-labelledby="app-one-title">
-        <div class="panel app-panel app-one">
-          <h2 id="app-one-title">app 1</h2>
-        </div>
-      </section>
+      <main class="stage" id="app-stage" aria-label="Featured apps">
+        <section
+          class="app-view is-active"
+          data-name="Pocket archive"
+          aria-labelledby="app-one-title"
+          aria-hidden="false"
+        >
+          <div class="app-copy">
+            <p class="app-kicker">App 01 · Collect</p>
+            <h2 id="app-one-title">A home for half-formed ideas.</h2>
+            <p>
+              Catch the small things worth keeping. A calm, colorful space for
+              notes that are still becoming something.
+            </p>
+            <button class="open-app" type="button" aria-label="Show the next featured app">
+              Meet the next app <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <div class="preview notes-preview" aria-hidden="true">
+            <div class="preview-topline">
+              <span class="preview-label">fieldnotes / personal</span>
+              <span class="window-dots"><i></i><i></i><i></i></span>
+            </div>
+            <div class="notes-body">
+              <div class="notes-rail"><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="note-card">
+                <small>Tuesday, 9:41 am</small>
+                <strong>Good ideas like a little room to grow.</strong>
+                <span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </section>
 
-      <section class="screen" aria-labelledby="app-two-title">
-        <div class="panel app-panel app-two">
-          <h2 id="app-two-title">app 2</h2>
-        </div>
-      </section>
+        <section
+          class="app-view"
+          data-name="Common ground"
+          aria-labelledby="app-two-title"
+          aria-hidden="true"
+          inert
+        >
+          <div class="app-copy">
+            <p class="app-kicker">App 02 · Find</p>
+            <h2 id="app-two-title">Closer to your kind of people.</h2>
+            <p>
+              Find good things being made nearby. A little map for local
+              makers, friendly places, and happy accidents.
+            </p>
+            <button class="open-app" type="button" aria-label="Show the next featured app">
+              Meet the next app <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <div class="preview map-preview" aria-hidden="true">
+            <div class="preview-topline">
+              <span class="preview-label">common ground / nearby</span>
+              <span class="window-dots"><i></i><i></i><i></i></span>
+            </div>
+            <div class="map-canvas">
+              <svg viewBox="0 0 600 360" preserveAspectRatio="none">
+                <path class="map-path" d="M75 275 C135 230 150 245 210 184 S315 152 355 190 438 224 520 92" />
+                <circle class="map-pin" cx="151" cy="228" r="9" />
+                <circle class="map-pin" cx="355" cy="190" r="9" />
+                <circle class="map-pin" cx="478" cy="133" r="9" />
+              </svg>
+              <span class="map-label one">Moss &amp; Mirth</span>
+              <span class="map-label two">Sunday market</span>
+            </div>
+          </div>
+        </section>
 
-      <section class="screen" aria-labelledby="app-three-title">
-        <div class="panel app-panel app-three">
-          <h2 id="app-three-title">app 3</h2>
+        <section
+          class="app-view"
+          data-name="Slow signal"
+          aria-labelledby="app-three-title"
+          aria-hidden="true"
+          inert
+        >
+          <div class="app-copy">
+            <p class="app-kicker">App 03 · Unwind</p>
+            <h2 id="app-three-title">A softer way to spend a minute.</h2>
+            <p>
+              Set the noise aside. A gentle reading nook for curious minds and
+              the time to follow one thought a little further.
+            </p>
+            <button class="open-app" type="button" aria-label="Show the next featured app">
+              Meet the next app <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <div class="preview reading-preview" aria-hidden="true">
+            <div class="reading-art"></div>
+            <div class="reading-queue">
+              <span class="preview-label">your quiet list</span>
+              <strong>Take the long way home.</strong>
+              <span></span><span></span><span></span>
+              <span class="preview-label">6 min read · saved for later</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="controls" aria-label="App navigation">
+        <div class="app-dots" role="group" aria-label="Choose an app">
+          <button class="app-dot" type="button" data-index="0" aria-label="Show app 1" aria-current="true"></button>
+          <button class="app-dot" type="button" data-index="1" aria-label="Show app 2" aria-current="false"></button>
+          <button class="app-dot" type="button" data-index="2" aria-label="Show app 3" aria-current="false"></button>
         </div>
-      </section>
-    </main>
+        <div class="nav-hint"><span class="keycap">↑</span><span class="keycap">↓</span> to explore</div>
+        <div class="nav-buttons">
+          <button class="nav-button" type="button" data-step="-1" aria-label="Previous app">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M15.5 10H4.5m0 0 4.5-4.5M4.5 10 9 14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button class="nav-button" type="button" data-step="1" aria-label="Next app">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4.5 10h11m0 0L11 5.5m4.5 4.5L11 14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sr-only" id="app-announcement" aria-live="polite"></div>
+    </div>
+
+    <script>
+      const experience = document.querySelector("#experience");
+      const views = [...document.querySelectorAll(".app-view")];
+      const dots = [...document.querySelectorAll(".app-dot")];
+      const barApp = document.querySelector("#bar-app");
+      const barIndex = document.querySelector("#bar-index");
+      const announcement = document.querySelector("#app-announcement");
+      let activeIndex = 0;
+
+      function showApp(index) {
+        activeIndex = (index + views.length) % views.length;
+
+        views.forEach((view, viewIndex) => {
+          const isActive = viewIndex === activeIndex;
+          view.classList.toggle("is-active", isActive);
+          view.setAttribute("aria-hidden", String(!isActive));
+          view.inert = !isActive;
+        });
+
+        dots.forEach((dot, dotIndex) => {
+          dot.setAttribute("aria-current", String(dotIndex === activeIndex));
+        });
+
+        barApp.textContent = views[activeIndex].dataset.name;
+        barIndex.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(views.length).padStart(2, "0")}`;
+        announcement.textContent = `${views[activeIndex].dataset.name}, app ${activeIndex + 1} of ${views.length}`;
+      }
+
+      document.querySelectorAll(".nav-button").forEach((button) => {
+        button.addEventListener("click", () => {
+          showApp(activeIndex + Number(button.dataset.step));
+        });
+      });
+
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => showApp(Number(dot.dataset.index)));
+      });
+
+      document.querySelectorAll(".open-app").forEach((button) => {
+        button.addEventListener("click", () => showApp(activeIndex + 1));
+      });
+
+      document.addEventListener("keydown", (event) => {
+        const target = event.target;
+        if (
+          target instanceof HTMLElement &&
+          (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
+        ) {
+          return;
+        }
+
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          showApp(activeIndex + 1);
+        } else if (event.key === "ArrowUp") {
+          event.preventDefault();
+          showApp(activeIndex - 1);
+        }
+      });
+
+      showApp(activeIndex);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => experience.classList.add("is-ready"));
+      });
+    </script>
   </body>
 </html>
