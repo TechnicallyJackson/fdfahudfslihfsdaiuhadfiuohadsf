@@ -1,0 +1,136 @@
+.dev-page {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 54px) 0 48px;
+}
+
+.dev-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.dev-heading h1 {
+  margin-bottom: 10px;
+  font-size: clamp(38px, 7vw, 64px);
+  letter-spacing: -0.09em;
+  line-height: 0.98;
+}
+
+.dev-description {
+  margin: 0;
+  color: #d3ded2;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.dev-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.preview-panel {
+  overflow: hidden;
+  border: 1px solid #ffffff36;
+  border-radius: 18px;
+  background: #0d2118;
+  box-shadow: 0 20px 60px #06170e40;
+}
+
+.preview-panel[hidden],
+.dev-controls [hidden],
+.restore-preview[hidden] {
+  display: none;
+}
+
+.preview-bar {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 14px;
+  border-bottom: 1px solid #ffffff26;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.preview-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #b6d7a5;
+}
+
+.preview-address {
+  margin-left: auto;
+  overflow: hidden;
+  color: #ffffff78;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#preview-frame {
+  display: block;
+  width: 100%;
+  height: min(72vh, 760px);
+  min-height: 360px;
+  border: 0;
+  background: #fff;
+}
+
+.preview-panel:fullscreen {
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+}
+
+.preview-panel:fullscreen #preview-frame {
+  height: auto;
+  min-height: 0;
+  flex: 1;
+}
+
+.preview-status {
+  min-height: 20px;
+  margin: 10px 0 0;
+  color: #f0dda0;
+  font-size: 13px;
+}
+
+.dev-hint {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.dev-hint code {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: #ffffff16;
+  color: var(--cream);
+  font: 11px ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+@media (max-width: 650px) {
+  .dev-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dev-controls {
+    width: 100%;
+  }
+
+  #preview-frame {
+    height: 65vh;
+    min-height: 280px;
+  }
+}
