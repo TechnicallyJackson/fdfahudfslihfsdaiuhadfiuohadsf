@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" hidden>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102a1e" />
+    <title>Developer preview — techtools</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="stylesheet" href="assets/dev.css" />
+    <script src="assets/dev.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="./" aria-label="TechTools home">techtools<span>.</span></a>
+      <span class="header-note">Developer preview</span>
+    </header>
+
+    <main class="dev-page">
+      <a class="back-link" href="./">← Back to simulations</a>
+      <div class="dev-heading">
+        <div>
+          <p class="eyebrow">Private preview</p>
+          <h1>Simulation test</h1>
+          <p class="dev-description">Preview a standalone HTML simulation inside the TechTools experience.</p>
+        </div>
+        <div class="dev-controls">
+          <button class="button" id="minimize-preview" type="button" aria-expanded="true" aria-controls="preview-frame">
+            Minimize
+          </button>
+          <button class="button button-primary" id="fullscreen-preview" type="button">
+            Fullscreen
+          </button>
+        </div>
+      </div>
+
+      <section class="preview-panel" id="preview-panel" aria-label="Simulation preview">
+        <div class="preview-bar">
+          <span class="preview-indicator" aria-hidden="true"></span>
+          <span>Simulation preview</span>
+          <span class="preview-address" id="preview-address"></span>
+        </div>
+        <iframe
+          id="preview-frame"
+          title="Simulation preview"
+          sandbox="allow-scripts allow-forms"
+          allow="fullscreen"
+          allowfullscreen
+        ></iframe>
+      </section>
+      <button class="button restore-preview" id="restore-preview" type="button" hidden>
+        Restore preview
+      </button>
+      <p class="preview-status" id="preview-status" role="status" aria-live="polite"></p>
+      <p class="dev-hint">
+        Add an HTML file under <code>simulations/</code>, then open this page with
+        <code>?src=simulations/your-file.html</code>. The iframe does not share the page's cookies or scripts.
+      </p>
+    </main>
+  </body>
+</html>
