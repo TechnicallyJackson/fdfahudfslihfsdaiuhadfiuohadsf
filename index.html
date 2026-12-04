@@ -18,7 +18,7 @@
         --pastel-3: #d3e8c6;
         --ink: #173625;
         --cream: #f1f5ec;
-        --bar-height: 92px;
+        --bar-height: 88px;
         font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
         font-synthesis: none;
         text-rendering: optimizeLegibility;
@@ -58,9 +58,8 @@
         height: 100svh;
         overflow: hidden;
         background:
-          radial-gradient(ellipse at 50% 104%, #244a32 0, transparent 47%),
+          radial-gradient(ellipse at 50% 110%, #244a32 0, transparent 48%),
           var(--forest);
-        touch-action: none;
       }
 
       .experience::before {
@@ -77,7 +76,7 @@
 
       .intro-panel {
         position: fixed;
-        z-index: 5;
+        z-index: 2;
         top: 50%;
         left: 50%;
         display: flex;
@@ -109,9 +108,6 @@
       .eyebrow,
       .hero-caption,
       .bar-app,
-      .bar-index,
-      .app-kicker,
-      .preview-label,
       .nav-hint {
         font-size: 10px;
         font-weight: 700;
@@ -122,7 +118,6 @@
       .eyebrow {
         margin: 0 0 28px;
         opacity: 0.62;
-        transition: opacity 250ms ease, transform 250ms ease;
       }
 
       .intro-panel h1 {
@@ -146,10 +141,42 @@
         letter-spacing: -0.025em;
         line-height: 1.5;
         text-transform: none;
+      }
+
+      .start-button {
+        display: grid;
+        width: 58px;
+        height: 58px;
+        flex: 0 0 auto;
+        place-items: center;
+        margin-left: 28px;
+        border: 1px solid #17362540;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
         transition:
-          opacity 250ms ease,
-          transform 250ms ease,
-          margin 850ms cubic-bezier(0.2, 0.8, 0.2, 1);
+          color 180ms ease,
+          background 180ms ease,
+          transform 180ms ease;
+      }
+
+      .start-button:hover {
+        transform: translateY(3px);
+        background: var(--ink);
+        color: var(--pastel-1);
+      }
+
+      .start-button:focus-visible,
+      .nav-button:focus-visible,
+      .app-dot:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 4px;
+      }
+
+      .start-button svg {
+        width: 22px;
+        height: 22px;
       }
 
       .bar-meta {
@@ -169,14 +196,7 @@
         white-space: nowrap;
       }
 
-      .bar-index {
-        padding: 9px 11px;
-        border: 1px solid #17362538;
-        border-radius: 999px;
-        font-variant-numeric: tabular-nums;
-      }
-
-      .experience.is-ready .intro-panel {
+      .experience.is-started .intro-panel {
         top: 0;
         left: 0;
         width: 100%;
@@ -187,7 +207,7 @@
         box-shadow: 0 12px 40px #06170e30;
       }
 
-      .experience.is-ready .intro-panel h1 {
+      .experience.is-started .intro-panel h1 {
         flex-direction: row;
         gap: 0.28em;
         font-size: clamp(19px, 2.4vw, 25px);
@@ -196,8 +216,9 @@
         white-space: nowrap;
       }
 
-      .experience.is-ready .eyebrow,
-      .experience.is-ready .hero-caption {
+      .experience.is-started .eyebrow,
+      .experience.is-started .hero-caption,
+      .experience.is-started .start-button {
         position: absolute;
         overflow: hidden;
         width: 1px;
@@ -207,7 +228,7 @@
         white-space: nowrap;
       }
 
-      .experience.is-ready .bar-meta {
+      .experience.is-started .bar-meta {
         opacity: 1;
         transform: translateY(0);
         transition-delay: 400ms;
@@ -215,7 +236,7 @@
 
       .stage {
         position: absolute;
-        inset: calc(var(--bar-height) + 32px) clamp(22px, 7vw, 104px) 94px;
+        inset: calc(var(--bar-height) + 32px) clamp(22px, 7vw, 104px) 90px;
         opacity: 0;
         transform: translateY(12px);
         transition:
@@ -225,7 +246,7 @@
         visibility: hidden;
       }
 
-      .experience.is-ready .stage {
+      .experience.is-started .stage {
         opacity: 1;
         transform: translateY(0);
         transition-delay: 280ms, 280ms, 0s;
@@ -236,9 +257,10 @@
         position: absolute;
         inset: 0;
         display: grid;
-        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-        align-items: center;
-        gap: clamp(32px, 7vw, 104px);
+        place-items: center;
+        overflow: hidden;
+        border-radius: 28px;
+        color: var(--ink);
         opacity: 0;
         transform: translateY(24px) scale(0.985);
         transition:
@@ -249,327 +271,48 @@
         pointer-events: none;
       }
 
+      .app-view:nth-child(1) {
+        background: var(--pastel-2);
+      }
+
+      .app-view:nth-child(2) {
+        background: var(--pastel-3);
+      }
+
       .app-view.is-active {
         opacity: 1;
         transform: translateY(0) scale(1);
         transition-delay: 0s;
         visibility: visible;
-        pointer-events: auto;
       }
 
-      .app-copy {
-        max-width: 450px;
-      }
-
-      .app-kicker {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        margin: 0 0 22px;
-        color: #d5e6ca;
-        opacity: 0.72;
-      }
-
-      .app-kicker::before {
-        width: 20px;
-        height: 1px;
-        background: currentColor;
-        content: "";
-      }
-
-      .app-copy h2 {
+      .app-view h2 {
         margin: 0;
-        font-size: clamp(44px, 7.3vw, 88px);
+        padding: 24px;
+        font-size: clamp(64px, 14vw, 180px);
         font-weight: 800;
-        letter-spacing: -0.09em;
-        line-height: 0.92;
-      }
-
-      .app-copy p {
-        max-width: 340px;
-        margin: 24px 0 0;
-        color: #d5e6ca;
-        font-size: clamp(15px, 1.45vw, 18px);
-        line-height: 1.55;
-        opacity: 0.82;
-      }
-
-      .open-app {
-        display: inline-flex;
-        align-items: center;
-        gap: 14px;
-        margin-top: 32px;
-        padding: 0 0 8px;
-        border: 0;
-        border-bottom: 1px solid #d5e6ca70;
-        background: none;
-        cursor: pointer;
-        font-size: 13px;
-        font-weight: 700;
-        transition: gap 180ms ease, border-color 180ms ease;
-      }
-
-      .open-app:hover {
-        gap: 20px;
-        border-color: #d5e6ca;
-      }
-
-      .open-app:focus-visible,
-      .nav-button:focus-visible,
-      .app-dot:focus-visible {
-        outline: 2px solid #e8f4dc;
-        outline-offset: 4px;
-      }
-
-      .open-app span {
-        font-size: 18px;
-        line-height: 0.7;
-      }
-
-      .preview {
-        position: relative;
-        width: 100%;
-        max-width: 620px;
-        aspect-ratio: 1.2;
-        justify-self: end;
-        overflow: hidden;
-        border: 1px solid #f1f5ec25;
-        border-radius: 24px;
-        background: #e6eddd;
-        box-shadow: 0 28px 70px #06170e4d;
-        color: var(--ink);
-      }
-
-      .preview-topline {
-        display: flex;
-        height: 54px;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0 22px;
-        border-bottom: 1px solid #17362519;
-      }
-
-      .preview-label {
-        font-size: 9px;
-        opacity: 0.62;
-      }
-
-      .window-dots {
-        display: flex;
-        gap: 5px;
-      }
-
-      .window-dots i {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: #17362550;
-      }
-
-      .notes-body {
-        display: grid;
-        height: calc(100% - 54px);
-        grid-template-columns: 0.75fr 1.25fr;
-      }
-
-      .notes-rail {
-        display: flex;
-        flex-direction: column;
-        gap: 13px;
-        padding: 26px 20px;
-        border-right: 1px solid #17362519;
-      }
-
-      .notes-rail span {
-        width: 74%;
-        height: 5px;
-        border-radius: 10px;
-        background: #17362518;
-      }
-
-      .notes-rail span:first-child {
-        width: 48%;
-        margin-bottom: 9px;
-        background: #789a69;
-      }
-
-      .note-card {
-        align-self: center;
-        width: 76%;
-        padding: clamp(18px, 4vw, 34px);
-        border-radius: 12px;
-        background: #f7f5e9;
-        box-shadow: 0 12px 32px #17362512;
-        transform: rotate(-2deg);
-      }
-
-      .note-card small {
-        color: #668459;
-        font-size: 9px;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-      }
-
-      .note-card strong {
-        display: block;
-        max-width: 220px;
-        margin-top: 14px;
-        font-size: clamp(18px, 3vw, 34px);
-        letter-spacing: -0.07em;
-        line-height: 1;
-      }
-
-      .note-card span {
-        display: block;
-        width: 82%;
-        height: 4px;
-        margin-top: 22px;
-        border-radius: 6px;
-        background: #17362520;
-      }
-
-      .note-card span:last-child {
-        width: 58%;
-        margin-top: 8px;
-      }
-
-      .map-preview {
-        background: #dae8ce;
-      }
-
-      .map-canvas {
-        position: absolute;
-        inset: 54px 0 0;
-        overflow: hidden;
-        background-color: #dce9d2;
-        background-image:
-          linear-gradient(26deg, transparent 48%, #fff8 49%, #fff8 51%, transparent 52%),
-          linear-gradient(112deg, transparent 47%, #fff9 48%, #fff9 50%, transparent 51%),
-          linear-gradient(4deg, transparent 60%, #bed3b0 60.5%, #bed3b0 62%, transparent 62.5%);
-        background-size: 190px 150px, 220px 170px, 270px 180px;
-      }
-
-      .map-canvas svg {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-      }
-
-      .map-path {
-        fill: none;
-        stroke: #527c4a;
-        stroke-dasharray: 6 8;
-        stroke-linecap: round;
-        stroke-width: 2;
-      }
-
-      .map-pin {
-        fill: #173625;
-        stroke: #edf4e7;
-        stroke-width: 4;
-      }
-
-      .map-label {
-        position: absolute;
-        padding: 9px 12px;
-        border-radius: 999px;
-        background: #f6f7ee;
-        box-shadow: 0 5px 16px #17362517;
-        font-size: 10px;
-        font-weight: 700;
-      }
-
-      .map-label.one {
-        top: 25%;
-        left: 18%;
-      }
-
-      .map-label.two {
-        right: 12%;
-        bottom: 23%;
-      }
-
-      .reading-preview {
-        display: grid;
-        grid-template-columns: 1.04fr 0.96fr;
-        background: #e8e8d8;
-      }
-
-      .reading-art {
-        position: relative;
-        display: grid;
-        overflow: hidden;
-        place-items: center;
-        background:
-          radial-gradient(ellipse at 52% 54%, #f6c37c 0 16%, transparent 17%),
-          radial-gradient(ellipse at 50% 57%, #bc704c 0 34%, transparent 35%),
-          linear-gradient(155deg, #d6e6c6 0 48%, #87a87d 49% 100%);
-      }
-
-      .reading-art::before,
-      .reading-art::after {
-        position: absolute;
-        width: 68%;
-        height: 150%;
-        border: 1px solid #f1f5ec70;
-        border-radius: 50%;
-        content: "";
-        transform: rotate(38deg);
-      }
-
-      .reading-art::after {
-        width: 110%;
-        height: 80%;
-        transform: rotate(-28deg);
-      }
-
-      .reading-queue {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 22px;
-        padding: 12%;
-      }
-
-      .reading-queue strong {
-        max-width: 150px;
-        font-size: clamp(16px, 2.6vw, 27px);
-        letter-spacing: -0.07em;
-        line-height: 1.02;
-      }
-
-      .reading-queue span {
-        width: 100%;
-        height: 5px;
-        border-radius: 8px;
-        background: #1736251d;
-      }
-
-      .reading-queue span:nth-of-type(2) {
-        width: 76%;
-      }
-
-      .reading-queue span:nth-of-type(3) {
-        width: 88%;
+        letter-spacing: -0.1em;
+        line-height: 0.9;
+        text-align: center;
       }
 
       .controls {
         position: absolute;
         right: clamp(22px, 7vw, 104px);
-        bottom: 28px;
+        bottom: 24px;
         left: clamp(22px, 7vw, 104px);
         display: flex;
         align-items: center;
         justify-content: space-between;
         opacity: 0;
         transition: opacity 400ms ease;
+        visibility: hidden;
       }
 
-      .experience.is-ready .controls {
+      .experience.is-started .controls {
         opacity: 1;
         transition-delay: 450ms;
+        visibility: visible;
       }
 
       .app-dots {
@@ -676,12 +419,12 @@
           border-radius: 24px;
         }
 
-        .experience.is-ready .intro-panel {
+        .experience.is-started .intro-panel {
           padding: 0 20px;
           border-radius: 0 0 14px 14px;
         }
 
-        .experience.is-ready .intro-panel h1 {
+        .experience.is-started .intro-panel h1 {
           flex-direction: column;
           gap: 0;
           font-size: 18px;
@@ -689,84 +432,36 @@
           line-height: 0.92;
         }
 
+        .start-button {
+          width: 48px;
+          height: 48px;
+          margin-left: 14px;
+        }
+
         .bar-meta {
           gap: 9px;
         }
 
         .bar-app {
-          max-width: 105px;
-          font-size: 8px;
-        }
-
-        .bar-index {
-          padding: 7px 8px;
+          max-width: 110px;
           font-size: 8px;
         }
 
         .stage {
-          inset: calc(var(--bar-height) + 16px) 20px 82px;
+          inset: calc(var(--bar-height) + 16px) 20px 76px;
         }
 
         .app-view {
-          grid-template-columns: 1fr;
-          grid-template-rows: auto minmax(0, 1fr);
-          align-content: center;
-          gap: 24px;
+          border-radius: 20px;
         }
 
-        .app-copy {
-          max-width: 540px;
-        }
-
-        .app-kicker {
-          margin-bottom: 12px;
-          font-size: 9px;
-        }
-
-        .app-copy h2 {
-          max-width: 520px;
-          font-size: clamp(42px, 10vw, 66px);
-        }
-
-        .app-copy p {
-          margin-top: 12px;
-          font-size: 14px;
-        }
-
-        .open-app {
-          margin-top: 17px;
-          font-size: 12px;
-        }
-
-        .preview {
-          width: min(100%, 520px);
-          max-height: 34svh;
-          aspect-ratio: 1.55;
-          justify-self: center;
-          border-radius: 17px;
-        }
-
-        .preview-topline {
-          height: 38px;
-          padding: 0 15px;
-        }
-
-        .notes-body {
-          height: calc(100% - 38px);
-        }
-
-        .notes-rail {
-          gap: 9px;
-          padding: 18px 14px;
-        }
-
-        .map-canvas {
-          top: 38px;
+        .app-view h2 {
+          font-size: clamp(56px, 14vw, 100px);
         }
 
         .controls {
           right: 20px;
-          bottom: 19px;
+          bottom: 16px;
           left: 20px;
         }
 
@@ -785,75 +480,12 @@
           font-size: 52px;
         }
 
-        .experience.is-ready .intro-panel h1 {
+        .experience.is-started .intro-panel h1 {
           font-size: 16px;
         }
 
         .bar-app {
-          max-width: 82px;
-        }
-      }
-
-      @media (max-width: 700px) and (max-height: 700px) {
-        .stage {
-          inset: calc(var(--bar-height) + 12px) 16px 70px;
-        }
-
-        .app-view {
-          gap: 12px;
-        }
-
-        .app-copy h2 {
-          font-size: clamp(34px, 8vw, 54px);
-        }
-
-        .app-copy p {
-          font-size: 12px;
-          line-height: 1.4;
-        }
-
-        .open-app {
-          margin-top: 12px;
-        }
-
-        .preview {
-          max-height: 27svh;
-          aspect-ratio: 1.65;
-        }
-
-        .controls {
-          bottom: 12px;
-        }
-      }
-
-      @media (max-height: 650px) and (min-width: 701px) {
-        .stage {
-          top: calc(var(--bar-height) + 18px);
-          bottom: 74px;
-        }
-
-        .app-view {
-          gap: 32px;
-        }
-
-        .app-copy h2 {
-          font-size: clamp(40px, 6vw, 66px);
-        }
-
-        .app-copy p {
-          margin-top: 15px;
-        }
-
-        .open-app {
-          margin-top: 20px;
-        }
-
-        .preview {
-          max-height: 48svh;
-        }
-
-        .controls {
-          bottom: 17px;
+          max-width: 86px;
         }
       }
 
@@ -870,7 +502,7 @@
     </style>
   </head>
   <body>
-    <div class="experience" id="experience">
+    <main class="experience" id="experience">
       <header class="intro-panel" aria-label="technicallyjackson">
         <div class="brand-copy">
           <p class="eyebrow">A little corner of the internet</p>
@@ -879,117 +511,40 @@
             Technical use cases need thoughtful tools. Here are a few.
           </p>
         </div>
+        <button class="start-button" id="start-button" type="button" aria-label="Start exploring apps">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 4.5v15m0 0 6-6m-6 6-6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
         <div class="bar-meta" aria-live="polite">
-          <span class="bar-app" id="bar-app">Pocket archive</span>
-          <span class="bar-index" id="bar-index">01 / 03</span>
+          <span class="bar-app" id="bar-app">Audacity</span>
         </div>
       </header>
 
-      <main class="stage" id="app-stage" aria-label="Featured apps">
+      <div class="stage" id="app-stage" aria-label="Featured apps">
         <section
           class="app-view is-active"
-          data-name="Pocket archive"
-          aria-labelledby="app-one-title"
+          data-name="Audacity"
+          aria-labelledby="audacity-title"
           aria-hidden="false"
         >
-          <div class="app-copy">
-            <p class="app-kicker">App 01 · Collect</p>
-            <h2 id="app-one-title">A home for half-formed ideas.</h2>
-            <p>
-              Catch the small things worth keeping. A calm, colorful space for
-              notes that are still becoming something.
-            </p>
-            <button class="open-app" type="button" aria-label="Show the next featured app">
-              Meet the next app <span aria-hidden="true">↗</span>
-            </button>
-          </div>
-          <div class="preview notes-preview" aria-hidden="true">
-            <div class="preview-topline">
-              <span class="preview-label">fieldnotes / personal</span>
-              <span class="window-dots"><i></i><i></i><i></i></span>
-            </div>
-            <div class="notes-body">
-              <div class="notes-rail"><span></span><span></span><span></span><span></span><span></span></div>
-              <div class="note-card">
-                <small>Tuesday, 9:41 am</small>
-                <strong>Good ideas like a little room to grow.</strong>
-                <span></span><span></span>
-              </div>
-            </div>
-          </div>
+          <h2 id="audacity-title" tabindex="-1">Audacity</h2>
         </section>
-
         <section
           class="app-view"
-          data-name="Common ground"
-          aria-labelledby="app-two-title"
+          data-name="LibreOffice"
+          aria-labelledby="libreoffice-title"
           aria-hidden="true"
           inert
         >
-          <div class="app-copy">
-            <p class="app-kicker">App 02 · Find</p>
-            <h2 id="app-two-title">Closer to your kind of people.</h2>
-            <p>
-              Find good things being made nearby. A little map for local
-              makers, friendly places, and happy accidents.
-            </p>
-            <button class="open-app" type="button" aria-label="Show the next featured app">
-              Meet the next app <span aria-hidden="true">↗</span>
-            </button>
-          </div>
-          <div class="preview map-preview" aria-hidden="true">
-            <div class="preview-topline">
-              <span class="preview-label">common ground / nearby</span>
-              <span class="window-dots"><i></i><i></i><i></i></span>
-            </div>
-            <div class="map-canvas">
-              <svg viewBox="0 0 600 360" preserveAspectRatio="none">
-                <path class="map-path" d="M75 275 C135 230 150 245 210 184 S315 152 355 190 438 224 520 92" />
-                <circle class="map-pin" cx="151" cy="228" r="9" />
-                <circle class="map-pin" cx="355" cy="190" r="9" />
-                <circle class="map-pin" cx="478" cy="133" r="9" />
-              </svg>
-              <span class="map-label one">Moss &amp; Mirth</span>
-              <span class="map-label two">Sunday market</span>
-            </div>
-          </div>
+          <h2 id="libreoffice-title" tabindex="-1">LibreOffice</h2>
         </section>
-
-        <section
-          class="app-view"
-          data-name="Slow signal"
-          aria-labelledby="app-three-title"
-          aria-hidden="true"
-          inert
-        >
-          <div class="app-copy">
-            <p class="app-kicker">App 03 · Unwind</p>
-            <h2 id="app-three-title">A softer way to spend a minute.</h2>
-            <p>
-              Set the noise aside. A gentle reading nook for curious minds and
-              the time to follow one thought a little further.
-            </p>
-            <button class="open-app" type="button" aria-label="Show the next featured app">
-              Meet the next app <span aria-hidden="true">↗</span>
-            </button>
-          </div>
-          <div class="preview reading-preview" aria-hidden="true">
-            <div class="reading-art"></div>
-            <div class="reading-queue">
-              <span class="preview-label">your quiet list</span>
-              <strong>Take the long way home.</strong>
-              <span></span><span></span><span></span>
-              <span class="preview-label">6 min read · saved for later</span>
-            </div>
-          </div>
-        </section>
-      </main>
+      </div>
 
       <nav class="controls" aria-label="App navigation">
         <div class="app-dots" role="group" aria-label="Choose an app">
-          <button class="app-dot" type="button" data-index="0" aria-label="Show app 1" aria-current="true"></button>
-          <button class="app-dot" type="button" data-index="1" aria-label="Show app 2" aria-current="false"></button>
-          <button class="app-dot" type="button" data-index="2" aria-label="Show app 3" aria-current="false"></button>
+          <button class="app-dot" type="button" data-index="0" aria-label="Show Audacity" aria-current="true"></button>
+          <button class="app-dot" type="button" data-index="1" aria-label="Show LibreOffice" aria-current="false"></button>
         </div>
         <div class="nav-hint"><span class="keycap">↑</span><span class="keycap">↓</span> to explore</div>
         <div class="nav-buttons">
@@ -1007,16 +562,17 @@
       </nav>
 
       <div class="sr-only" id="app-announcement" aria-live="polite"></div>
-    </div>
+    </main>
 
     <script>
       const experience = document.querySelector("#experience");
+      const startButton = document.querySelector("#start-button");
       const views = [...document.querySelectorAll(".app-view")];
       const dots = [...document.querySelectorAll(".app-dot")];
       const barApp = document.querySelector("#bar-app");
-      const barIndex = document.querySelector("#bar-index");
       const announcement = document.querySelector("#app-announcement");
       let activeIndex = 0;
+      let hasStarted = false;
 
       function showApp(index) {
         activeIndex = (index + views.length) % views.length;
@@ -1033,22 +589,42 @@
         });
 
         barApp.textContent = views[activeIndex].dataset.name;
-        barIndex.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(views.length).padStart(2, "0")}`;
-        announcement.textContent = `${views[activeIndex].dataset.name}, app ${activeIndex + 1} of ${views.length}`;
+        announcement.textContent = views[activeIndex].dataset.name;
       }
+
+      function startExperience(focusTitle = false) {
+        if (hasStarted) return;
+
+        hasStarted = true;
+        showApp(activeIndex);
+        experience.classList.add("is-started");
+
+        if (focusTitle) {
+          views[activeIndex].querySelector("h2").focus({ preventScroll: true });
+        }
+      }
+
+      startButton.addEventListener("click", () => startExperience(true));
 
       document.querySelectorAll(".nav-button").forEach((button) => {
         button.addEventListener("click", () => {
+          if (!hasStarted) {
+            startExperience();
+            return;
+          }
+
           showApp(activeIndex + Number(button.dataset.step));
         });
       });
 
       dots.forEach((dot) => {
-        dot.addEventListener("click", () => showApp(Number(dot.dataset.index)));
-      });
+        dot.addEventListener("click", () => {
+          if (!hasStarted) {
+            startExperience();
+          }
 
-      document.querySelectorAll(".open-app").forEach((button) => {
-        button.addEventListener("click", () => showApp(activeIndex + 1));
+          showApp(Number(dot.dataset.index));
+        });
       });
 
       document.addEventListener("keydown", (event) => {
@@ -1062,16 +638,15 @@
 
         if (event.key === "ArrowDown") {
           event.preventDefault();
-          showApp(activeIndex + 1);
-        } else if (event.key === "ArrowUp") {
+          if (!hasStarted) {
+            startExperience();
+          } else {
+            showApp(activeIndex + 1);
+          }
+        } else if (event.key === "ArrowUp" && hasStarted) {
           event.preventDefault();
           showApp(activeIndex - 1);
         }
-      });
-
-      showApp(activeIndex);
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => experience.classList.add("is-ready"));
       });
     </script>
   </body>
