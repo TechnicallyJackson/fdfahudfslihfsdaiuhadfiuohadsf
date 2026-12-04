@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102a1e" />
+    <title>CSS layout sandbox — techtools</title>
+    <link rel="stylesheet" href="../assets/styles.css" />
+    <link rel="stylesheet" href="simulations.css" />
+    <script src="simulations.js" defer></script>
+  </head>
+  <body data-simulation="css">
+    <header class="site-header">
+      <a class="wordmark" href="../">techtools<span>.</span></a>
+      <span class="header-note">Simulation 05 / 05</span>
+    </header>
+    <main class="simulation-page">
+      <a class="back-link" href="../">← All simulations</a>
+      <header class="simulation-heading">
+        <div>
+          <p class="eyebrow">Web layout · 05</p>
+          <h1>CSS layout sandbox</h1>
+          <p>Flexbox arranges items along one axis; Grid lays them out in rows and columns. Change the controls and inspect the live layout.</p>
+        </div>
+        <span class="simulation-number">05 — 05</span>
+      </header>
+      <section class="sim-panel" aria-label="CSS layout simulation">
+        <div class="layout-controls">
+          <label class="field">Layout mode
+            <select id="layout-mode">
+              <option value="flex">Flexbox</option>
+              <option value="grid">CSS Grid</option>
+            </select>
+          </label>
+          <label class="field">Justify content
+            <select id="layout-justify">
+              <option value="flex-start">start</option>
+              <option value="center">center</option>
+              <option value="flex-end">end</option>
+              <option value="space-between">space-between</option>
+              <option value="space-around">space-around</option>
+            </select>
+          </label>
+          <label class="field">Align items
+            <select id="layout-align">
+              <option value="stretch">stretch</option>
+              <option value="flex-start">start</option>
+              <option value="center">center</option>
+              <option value="flex-end">end</option>
+            </select>
+          </label>
+          <label class="field">Gap <span><output id="layout-gap-output">16</output> px</span>
+            <input id="layout-gap" type="range" min="0" max="40" value="16" />
+          </label>
+          <label class="field grid-only">Grid columns
+            <select id="layout-columns">
+              <option value="2">2 columns</option>
+              <option value="3" selected>3 columns</option>
+              <option value="4">4 columns</option>
+            </select>
+          </label>
+        </div>
+        <div class="layout-board" id="layout-board" aria-label="Live layout preview">
+          <div class="layout-item item-tall">01</div>
+          <div class="layout-item">02</div>
+          <div class="layout-item item-wide">03</div>
+          <div class="layout-item">04</div>
+          <div class="layout-item item-tall">05</div>
+          <div class="layout-item">06</div>
+        </div>
+        <p class="simulation-status" id="layout-status" aria-live="polite"></p>
+        <h2 class="subheading">CSS being applied</h2>
+        <code class="output-code" id="layout-code"></code>
+        <p class="explanation"><strong>Try this:</strong> switch between Flexbox and Grid, then change alignment and gap. Notice how the same items respond to different layout rules.</p>
+      </section>
+    </main>
+  </body>
+</html>
